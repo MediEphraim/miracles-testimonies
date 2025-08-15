@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>God's Miracles & Testimonies</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    :root {
+      --primary-color: #4a6fa5;
+      --secondary-color: #166088;
+      --accent-color: #4fc3f7;
+      --dark-color: #1c1c1c;
+      --light-color: #fafafa;
+      --border-radius: 10px;
+      --box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      background-color: var(--light-color);
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: white;
+      padding: 1.8rem;
+      text-align: center;
+      box-shadow: var(--box-shadow);
+    }
+
+    header h1 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      letter-spacing: 1px;
+    }
+
+    /* Hero Section with Zoom + Glow */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 2rem;
+      color: white;
+      text-align: center;
+      isolation: isolate;
+      background-attachment: fixed;
+      animation: heroZoom 15s ease-in-out infinite alternate;
+    }
+
+    /* Background zoom animation */
+    @keyframes heroZoom {
+      from { background-size: 100%; }
+      to   { background-size: 110%; }
+    }
+
+    /* Glow + Fade-in animations for text */
+    .hero h2 {
+      opacity: 0;
+      animation: fadeInUp 2s ease forwards 0.5s, textGlow 3s ease-in-out infinite alternate;
+    }
+
+    .hero p {
+      opacity: 0;
+      animation: fadeInUp 2s ease forwards 1.5s;
+    }
+
+    /* Keyframes for fade-in from below */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Soft glow effect */
+    @keyframes textGlow {
+      from { text-shadow: 0 0 10px rgba(255,255,255,0.3), 0 0 20px rgba(255,255,255,0.2); }
+      to   { text-shadow: 0 0 20px rgba(255,255,255,0.6), 0 0 40px rgba(255,255,255,0.4); }
+    }
+
+    /* Slower zoom for mobile */
+    @media (max-width: 768px) {
+      .hero {
+        background-attachment: scroll;
+        animation: heroZoom 25s ease-in-out infinite alternate;
+      }
+    }
+
+    /* Testimonies Section */
+    .testimonies {
+      padding: 3rem 2rem;
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .testimony {
+      background: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      overflow: hidden;
+      transition: var(--transition);
+      animation: fadeIn 1.2s ease;
+    }
+
+    .testimony:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    }
+
+    .testimony img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .testimony-content {
+      padding: 1.2rem;
+    }
+
+    .testimony-content h3 {
+      margin-bottom: 0.5rem;
+      color: var(--primary-color);
+    }
+
+    /* Form Section */
+    .share-form {
+      padding: 3rem 2rem;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .share-form form {
+      background: white;
+      padding: 2rem;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      animation: fadeIn 1.2s ease;
+    }
+
+    .share-form label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    .share-form input,
+    .share-form textarea {
+      width: 100%;
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: var(--border-radius);
+      font-family: inherit;
+      transition: var(--transition);
+    }
+
+    .share-form input:focus,
+    .share-form textarea:focus {
+      border-color: var(--primary-color);
+      outline: none;
+      box-shadow: 0 0 5px rgba(74, 111, 165, 0.4);
+    }
+
+    .share-form button {
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .share-form button:hover {
+      background: var(--secondary-color);
+      transform: translateY(-2px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: var(--dark-color);
+      color: white;
+      margin-top: 3rem;
+    }
+
+    /* General fadeIn for sections */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>God's Miracles & Testimonies</h1>
+</header>
+
+<section class="hero">
+  <h2>Your Story Matters</h2>
+  <p>"They triumphed over him by the blood of the Lamb and by the word of their testimony." – Revelation 12:11</p>
+</section>
+
+<section class="testimonies">
+  <div class="testimony">
+    <img src="https://via.placeholder.com/400x200" alt="Person 1">
+    <div class="testimony-content">
+      <h3>John Doe</h3>
+      <p>I was healed after years of suffering. God truly works wonders!</p>
+    </div>
+  </div>
+  <div class="testimony">
+    <img src="https://via.placeholder.com/400x200" alt="Person 2">
+    <div class="testimony-content">
+      <h3>Jane Smith</h3>
+      <p>God answered my prayers in a way I never imagined. All glory to Him!</p>
+    </div>
+  </div>
+</section>
+
+<section class="share-form">
+  <form>
+    <label for="name">Your Name</label>
+    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+    <label for="story">Your Testimony</label>
+    <textarea id="story" name="story" rows="5" placeholder="Share your story..." required></textarea>
+
+    <button type="submit">Share Your Story</button>
+  </form>
+</section>
+
+<footer>
+  <p>&copy; 2025 God's Miracles & Testimonies</p>
+</footer>
+
+</body>
+</html>
